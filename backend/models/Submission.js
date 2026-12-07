@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const submissionSchema = new mongoose.Schema({ user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true}, attempt:{type:mongoose.Schema.Types.ObjectId,ref:'Attempt',required:true}, question:{type:mongoose.Schema.Types.ObjectId,ref:'Question',required:true}, submittedCode:{type:String,required:true}, status:{type:String,enum:['Correct','Partially Correct','Incorrect','Error'],default:'Incorrect'}, passedTests:{type:Number,default:0}, totalTests:{type:Number,default:0}, score:{type:Number,default:0}, results:{type:Array,default:[]}, createdAt:{type:Date,default:Date.now} });
+export default mongoose.model('Submission',submissionSchema);

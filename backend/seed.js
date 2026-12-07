@@ -1,0 +1,12 @@
+import dotenv from 'dotenv';
+dotenv.config();
+import mongoose from 'mongoose';
+import fs from 'node:fs/promises';
+import connectDB from './config/db.js';
+import Question from './models/Question.js';
+await connectDB();
+const questions = JSON.parse(await fs.readFile(new URL('./seedQuestions.json', import.meta.url), 'utf8'));
+await Question.deleteMany({});
+await Question.insertMany(questions);
+console.log(`Seeded ${questions.length} BugHunt challenges.`);
+await mongoose.disconnect();

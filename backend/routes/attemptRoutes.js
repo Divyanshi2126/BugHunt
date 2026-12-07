@@ -1,0 +1,2 @@
+import {Router} from 'express'; import {startAttempt,currentAttempt,history,recordSuspiciousEvent} from '../controllers/attemptController.js'; import {protect} from '../middleware/authMiddleware.js';
+const router=Router(); router.use(protect); router.post('/start',startAttempt); router.get('/current',currentAttempt); router.get('/history',history); router.post('/:id/suspicious-event',recordSuspiciousEvent); export default router;

@@ -1,0 +1,2 @@
+import Submission from '../models/Submission.js';
+export async function leaderboard(req,res){ const rows=await Submission.aggregate([{$group:{_id:'$user',score:{$sum:'$score'},solved:{$sum:{$cond:[{$eq:['$status','Correct']},1,0]}},attempts:{$sum:1}}},{$sort:{solved:-1,score:-1,attempts:1}},{$limit:50},{$lookup:{from:'users',localField:'_id',foreignField:'_id',as:'user'}},{$unwind:'$user'},{$project:{name:'$user.name',score:1,solved:1,attempts:1}}]); res.json({leaderboard:rows}); }

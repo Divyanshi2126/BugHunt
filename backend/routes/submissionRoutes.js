@@ -1,0 +1,1 @@
+import {Router} from 'express'; import {submitCode} from '../controllers/submissionController.js'; import {protect} from '../middleware/authMiddleware.js'; const router=Router(); router.post('/',protect,submitCode); export default router;

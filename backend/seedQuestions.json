@@ -1,0 +1,212 @@
+[
+  {
+    "title": "Add Two Numbers",
+    "description": "A helper should return the sum of two numbers. The current implementation gives the wrong result for ordinary inputs.",
+    "language": "javascript",
+    "difficulty": "Easy",
+    "bugType": "Logical",
+    "buggyCode": "function add(a, b) {\n  return a - b;\n}\nconsole.log(add(2, 3));",
+    "errorMessage": "No runtime error; the output is incorrect.",
+    "expectedBehavior": "Return the arithmetic sum of both inputs.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "5"
+      }
+    ],
+    "explanation": "The function subtracts b instead of adding it.",
+    "solution": "function add(a, b) { return a + b; }\nconsole.log(add(2, 3));",
+    "hints": [
+      "Check the operator used in the return statement."
+    ]
+  },
+  {
+    "title": "Find the Largest",
+    "description": "Return the largest number from an array. The current version fails when the largest value is not the first element.",
+    "language": "javascript",
+    "difficulty": "Easy",
+    "bugType": "Logical",
+    "buggyCode": "function largest(nums) {\n  let max = nums[0];\n  for (const n of nums) {\n    if (n < max) max = n;\n  }\n  return max;\n}\nconsole.log(largest([2, 9, 4]));",
+    "errorMessage": "Unexpected result: 2",
+    "expectedBehavior": "Return the maximum array value.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "9"
+      }
+    ],
+    "explanation": "The comparison must update max when n is greater.",
+    "solution": "function largest(nums) { let max=nums[0]; for(const n of nums){if(n>max)max=n;} return max;} console.log(largest([2,9,4]));",
+    "hints": [
+      "Review the direction of the comparison."
+    ]
+  },
+  {
+    "title": "Count Array Items",
+    "description": "Count the number of elements in the provided array.",
+    "language": "javascript",
+    "difficulty": "Easy",
+    "bugType": "Edge Case",
+    "buggyCode": "function countItems(items) {\n  return items.length - 1;\n}\nconsole.log(countItems([\"a\", \"b\", \"c\"]));",
+    "errorMessage": "Output is one less than expected.",
+    "expectedBehavior": "Return the number of elements.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "3"
+      }
+    ],
+    "explanation": "Array length already represents the count; do not subtract one.",
+    "solution": "function countItems(items) { return items.length; } console.log(countItems([\"a\",\"b\",\"c\"]));",
+    "hints": [
+      "What does the length property return?"
+    ]
+  },
+  {
+    "title": "Safe Division",
+    "description": "Return the quotient of two numbers. The divisor is non-zero.",
+    "language": "javascript",
+    "difficulty": "Easy",
+    "bugType": "Logical",
+    "buggyCode": "function divide(a, b) {\n  return b / a;\n}\nconsole.log(divide(10, 2));",
+    "errorMessage": "Output is 0.2 instead of 5.",
+    "expectedBehavior": "Divide a by b.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "5"
+      }
+    ],
+    "explanation": "The operands are reversed.",
+    "solution": "function divide(a,b){return a/b;} console.log(divide(10,2));",
+    "hints": [
+      "Check the order of the operands."
+    ]
+  },
+  {
+    "title": "Python List Total",
+    "description": "Calculate the total of all numbers in the list.",
+    "language": "python",
+    "difficulty": "Easy",
+    "bugType": "Logical",
+    "buggyCode": "def total(nums):\n    result = 0\n    for n in nums:\n        result = n\n    return result\n\nprint(total([2, 3, 4]))",
+    "errorMessage": "Only the last number is returned.",
+    "expectedBehavior": "Return the sum of every number.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "9"
+      }
+    ],
+    "explanation": "Accumulate each number using += instead of replacing result.",
+    "solution": "def total(nums):\n    result=0\n    for n in nums: result += n\n    return result\nprint(total([2,3,4]))",
+    "hints": [
+      "Does each loop iteration keep the previous total?"
+    ]
+  },
+  {
+    "title": "Python Even Check",
+    "description": "Print True when a number is even and False otherwise.",
+    "language": "python",
+    "difficulty": "Easy",
+    "bugType": "Logical",
+    "buggyCode": "def is_even(n):\n    return n % 2 == 1\n\nprint(is_even(8))",
+    "errorMessage": "Returns False for an even number.",
+    "expectedBehavior": "Return True when n is divisible by 2.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "True"
+      }
+    ],
+    "explanation": "Even numbers have remainder zero when divided by two.",
+    "solution": "def is_even(n): return n % 2 == 0\nprint(is_even(8))",
+    "hints": [
+      "What remainder should an even number have?"
+    ]
+  },
+  {
+    "title": "Java Loop Boundary",
+    "description": "Sum the integers from 1 through 3 inclusive.",
+    "language": "java",
+    "difficulty": "Medium",
+    "bugType": "Edge Case",
+    "buggyCode": "public class Main { public static void main(String[] args) { int sum=0; for(int i=1;i<3;i++){sum+=i;} System.out.println(sum); } }",
+    "errorMessage": "Output is 3, expected 6.",
+    "expectedBehavior": "Include 1, 2, and 3 in the sum.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "6"
+      }
+    ],
+    "explanation": "The loop condition excludes 3. Use i <= 3.",
+    "solution": "public class Main { public static void main(String[] args) { int sum=0; for(int i=1;i<=3;i++){sum+=i;} System.out.println(sum); } }",
+    "hints": [
+      "Check whether the loop condition includes the endpoint."
+    ]
+  },
+  {
+    "title": "C++ Average",
+    "description": "Print the average of 2 and 3 as a decimal number.",
+    "language": "cpp",
+    "difficulty": "Medium",
+    "bugType": "Data Handling",
+    "buggyCode": "#include <iostream>\nusing namespace std;\nint main(){ int a=2,b=3; cout << (a+b)/2 << endl; }",
+    "errorMessage": "Integer division prints 2.",
+    "expectedBehavior": "Print 2.5.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "2.5"
+      }
+    ],
+    "explanation": "Convert one operand to a floating-point type before division.",
+    "solution": "#include <iostream>\nusing namespace std;\nint main(){ double a=2,b=3; cout << (a+b)/2 << endl; }",
+    "hints": [
+      "Consider the types of the operands."
+    ]
+  },
+  {
+    "title": "Python Empty List",
+    "description": "Return the first element when the list is non-empty; return None when empty.",
+    "language": "python",
+    "difficulty": "Medium",
+    "bugType": "Runtime",
+    "buggyCode": "def first_item(items):\n    return items[0]\n\nprint(first_item([]))",
+    "errorMessage": "IndexError: list index out of range",
+    "expectedBehavior": "Print None for an empty list.",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "None"
+      }
+    ],
+    "explanation": "Check whether the list is empty before indexing.",
+    "solution": "def first_item(items):\n    if not items: return None\n    return items[0]\nprint(first_item([]))",
+    "hints": [
+      "Check the collection before accessing index zero."
+    ]
+  },
+  {
+    "title": "JavaScript String Length",
+    "description": "Return the number of characters in a string.",
+    "language": "javascript",
+    "difficulty": "Easy",
+    "bugType": "Data Handling",
+    "buggyCode": "function stringLength(text) {\n  return text.length();\n}\nconsole.log(stringLength(\"bug\"));",
+    "errorMessage": "TypeError: text.length is not a function",
+    "expectedBehavior": "Print 3 for \"bug\".",
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "3"
+      }
+    ],
+    "explanation": "In JavaScript, string length is a property, not a function.",
+    "solution": "function stringLength(text){return text.length;} console.log(stringLength(\"bug\"));",
+    "hints": [
+      "Is length called with parentheses for a string?"
+    ]
+  }
+]

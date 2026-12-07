@@ -1,0 +1,10 @@
+import Question from '../models/Question.js';
+import Attempt from '../models/Attempt.js';
+import { selectQuestion } from '../services/questionSelectionService.js';
+const publicFields='title description language difficulty bugType buggyCode errorMessage expectedBehavior testCases hints';
+export async function listQuestions(req,res){ const filter={active:true}; if(req.query.language) filter.language=req.query.language; if(req.query.difficulty) filter.difficulty=req.query.difficulty; if(req.query.bugType) filter.bugType=req.query.bugType; const questions=await Question.find(filter).select('title description language difficulty bugType errorMessage expectedBehavior hints').sort({createdAt:-1}).limit(100); res.json({questions}); }
+export async function getQuestion(req,res){ const q=await Question.findOne({_id:req.params.id,active:true}).select(publicFields); if(!q) return res.status(404).json({message:'Challenge not found.'}); res.json({question:q}); }
+export async function nextQuestion(req,res){ const q=await selectQuestion(req.user._id,req.query); if(!q) return res.status(404).json({message:'No matching challenges found. Ask an admin to add questions or change filters.'}); res.json({question:q}); }
+export async function createQuestion(req,res){ const required=['title','description','language','difficulty','bugType','buggyCode','expectedBehavior','solution']; for(const key of required) if(!req.body[key]) return res.status(400).json({message:`${key} is required.`}); const q=await Question.create({...req.body,createdBy:req.user._id}); res.status(201).json({question:{id:q._id,title:q.title}}); }
+export async function updateQuestion(req,res){ const q=await Question.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true}); if(!q) return res.status(404).json({message:'Challenge not found.'}); res.json({question:{id:q._id,title:q.title}}); }
+export async function deleteQuestion(req,res){ const q=await Question.findByIdAndUpdate(req.params.id,{active:false},{new:true}); if(!q) return res.status(404).json({message:'Challenge not found.'}); res.json({message:'Challenge archived.'}); }

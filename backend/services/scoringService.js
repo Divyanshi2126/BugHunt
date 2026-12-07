@@ -1,0 +1,1 @@
+export function calculateScore(results){ const total=results.length; const passed=results.filter(r=>r.passed).length; const score=total?Math.round((passed/total)*100):0; const status=passed===total?'Correct':passed>0?'Partially Correct':'Incorrect'; return {total,passed,score,status}; }

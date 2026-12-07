@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const testCaseSchema = new mongoose.Schema({ input:{type:String,default:''}, expectedOutput:{type:String,required:true} },{_id:false});
+const questionSchema = new mongoose.Schema({ title:{type:String,required:true,trim:true}, description:{type:String,required:true}, language:{type:String,enum:['javascript','python','java','cpp'],required:true}, difficulty:{type:String,enum:['Easy','Medium','Hard'],default:'Easy'}, bugType:{type:String,enum:['Syntax','Logical','Runtime','API','Data Handling','Edge Case','Async'],default:'Logical'}, buggyCode:{type:String,required:true}, errorMessage:{type:String,default:''}, expectedBehavior:{type:String,required:true}, testCases:{type:[testCaseSchema],default:[]}, explanation:{type:String,default:''}, solution:{type:String,required:true,select:false}, hints:{type:[String],default:[]}, active:{type:Boolean,default:true}, createdBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'} },{timestamps:true});
+questionSchema.index({language:1,difficulty:1,bugType:1,active:1});
+export default mongoose.model('Question',questionSchema);
